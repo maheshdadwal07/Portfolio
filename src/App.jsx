@@ -26,6 +26,54 @@ function App() {
         <Helmet>
           <title>Mahesh Dadwal | Full Stack Developer</title>
           <meta name="description" content="Portfolio of Mahesh Dadwal, Full Stack Developer building scalable web applications." />
+          <link rel="canonical" href="https://maheshdadwal.vercel.app/" />
+          <meta name="robots" content="index, follow" />
+          
+          {/* Open Graph */}
+          <meta property="og:type" content="website" />
+          <meta property="og:url" content="https://maheshdadwal.vercel.app/" />
+          <meta property="og:title" content="Mahesh Dadwal | Full Stack Developer" />
+          <meta property="og:description" content="Portfolio of Mahesh Dadwal, Full Stack Developer building scalable web applications." />
+          
+          {/* Twitter */}
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:url" content="https://maheshdadwal.vercel.app/" />
+          <meta name="twitter:title" content="Mahesh Dadwal | Full Stack Developer" />
+          <meta name="twitter:description" content="Portfolio of Mahesh Dadwal, Full Stack Developer building scalable web applications." />
+          
+          {/* JSON-LD Structured Data */}
+          <script type="application/ld+json">
+            {`
+              {
+                "@context": "https://schema.org",
+                "@graph": [
+                  {
+                    "@type": "Person",
+                    "@id": "https://maheshdadwal.vercel.app/#person",
+                    "name": "Mahesh Dadwal",
+                    "url": "https://maheshdadwal.vercel.app/",
+                    "jobTitle": "Full Stack Developer",
+                    "sameAs": [
+                      "https://maheshdadwal07.me/",
+                      "https://github.com/MaheshDadwal07",
+                      "https://www.linkedin.com/in/maheshdadwal07/",
+                      "https://www.instagram.com/maheshdadwal07/",
+                      "https://www.youtube.com/@MaheshDadwal07"
+                    ]
+                  },
+                  {
+                    "@type": "WebSite",
+                    "@id": "https://maheshdadwal.vercel.app/#website",
+                    "url": "https://maheshdadwal.vercel.app/",
+                    "name": "Mahesh Dadwal · Full Stack Developer",
+                    "publisher": {
+                      "@id": "https://maheshdadwal.vercel.app/#person"
+                    }
+                  }
+                ]
+              }
+            `}
+          </script>
         </Helmet>
         
         {/* Global UI Elements */}

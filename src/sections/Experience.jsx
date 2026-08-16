@@ -30,12 +30,12 @@ const Experience = () => {
 
         <div className="relative max-w-[680px] mx-auto mt-12 before:content-[''] before:absolute before:left-[20px] md:before:left-1/2 md:before:-translate-x-1/2 before:top-0 before:bottom-0 before:w-[1px] before:bg-gradient-to-b before:from-transparent before:via-accent-primary before:to-transparent">
           {journey.map((item, idx) => (
-            <motion.div 
-              key={idx} 
+            <motion.div
+              key={idx}
               {...fadeUp(0.1 * idx)}
               className="grid grid-cols-[40px_1fr] md:grid-cols-[1fr_40px_1fr] gap-4 mb-10 items-center group relative z-10"
             >
-              
+
               {/* Left content for odd (desktop), hidden for even */}
               <div className={`hidden md:block ${idx % 2 === 0 ? 'text-right' : 'md:hidden'}`}>
                 {idx % 2 === 0 && (

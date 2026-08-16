@@ -27,11 +27,11 @@ const Contact = () => {
     const storedReqs = JSON.parse(localStorage.getItem('contact_reqs') || '[]');
     // Keep requests from the last 60 seconds
     const recentReqs = storedReqs.filter(time => now - time < 60000);
-    
+
     if (recentReqs.length >= 3) {
       return false; // Rate limited
     }
-    
+
     recentReqs.push(now);
     localStorage.setItem('contact_reqs', JSON.stringify(recentReqs));
     return true;
@@ -39,7 +39,7 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (!checkRateLimit()) {
       setStatusMsg('Too many requests. Please wait a minute.');
       setIsError(true);
@@ -92,7 +92,7 @@ const Contact = () => {
   return (
     <section id="contact" className="py-28 pb-20 relative z-10 w-full">
       <div className="max-w-[1160px] mx-auto px-8 w-full">
-        
+
         <motion.div {...fadeUp(0)} className="text-center max-w-[560px] mx-auto">
           <div className="section-label justify-center">Contact</div>
           <h2 className="text-[clamp(1.8rem,3vw,2.5rem)] font-extrabold leading-[1.1] tracking-[-0.03em] mb-[0.6rem]">
@@ -104,13 +104,13 @@ const Contact = () => {
         </motion.div>
 
         <motion.div {...fadeUp(0.1)} className="grid grid-cols-1 md:grid-cols-2 gap-12">
-          
+
           <div>
             <p className="text-[1.2rem] font-bold mb-4 leading-[1.4]">Got a project in mind?<br />Let's talk engineering.</p>
             <p className="text-[0.88rem] text-text-muted leading-[1.7] mb-8">
               Whether you're a startup looking for a fullstack developer, or a recruiter with an interesting internship role — I'd love to connect. I take collaboration seriously and respond to every message.
             </p>
-            
+
             <div className="flex flex-col gap-3">
               <a href={`mailto:${personalInfo.email}`} className="flex items-center gap-3 text-[0.85rem] text-text-muted hover:text-accent-secondary transition-colors">
                 <div className="w-[32px] h-[32px] flex items-center justify-center border border-[rgba(255,255,255,0.07)] rounded-[7px]">✉️</div>

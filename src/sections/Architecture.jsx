@@ -23,7 +23,7 @@ const Architecture = () => {
         </motion.div>
 
         <motion.div {...fadeUp(0.1)} className="grid grid-cols-2 md:grid-cols-5 items-center mt-14 gap-4 md:gap-0">
-          
+
           <div className="bg-card-primary border border-[rgba(99,102,241,0.25)] rounded-[14px] p-5 text-center transition-all hover:border-[rgba(99,102,241,0.3)] hover:shadow-[0_0_30px_rgba(99,102,241,0.1)] relative z-10">
             <div className="text-3xl mb-2.5">⚛️</div>
             <div className="text-[0.82rem] font-bold mb-1">React Frontend</div>
@@ -34,9 +34,9 @@ const Architecture = () => {
               <span className="text-[0.6rem] font-mono px-1.5 py-0.5 rounded-[3px] bg-[rgba(99,102,241,0.08)] text-accent-secondary">React Query</span>
             </div>
           </div>
-          
+
           <div className="hidden md:flex items-center justify-center text-xl text-accent-primary animate-[arrow-pulse_1.5s_ease-in-out_infinite]">→</div>
-          
+
           <div className="bg-card-primary border border-[rgba(34,211,238,0.2)] rounded-[14px] p-5 text-center transition-all hover:border-[rgba(34,211,238,0.3)] hover:shadow-[0_0_30px_rgba(34,211,238,0.1)] relative z-10">
             <div className="text-3xl mb-2.5">🔌</div>
             <div className="text-[0.82rem] font-bold mb-1">REST API Layer</div>

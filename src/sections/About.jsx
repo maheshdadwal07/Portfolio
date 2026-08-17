@@ -18,7 +18,7 @@ const About = () => {
           <div className="w-20 h-1 bg-indigo-500 rounded" />
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="max-w-3xl">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -36,38 +36,6 @@ const About = () => {
                 </li>
               ))}
             </ul>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="grid grid-cols-1 sm:grid-cols-2 gap-6"
-          >
-            <div className="glass-card p-6 rounded-2xl flex flex-col items-center text-center hover:-translate-y-2 transition-transform duration-300">
-              <div className="w-12 h-12 bg-indigo-500/20 text-indigo-400 rounded-xl flex items-center justify-center mb-4">
-                <Layout className="w-6 h-6" />
-              </div>
-              <h3 className="text-white font-bold text-3xl mb-1">{portfolioData.about.stats.projectsCompleted}+</h3>
-              <p className="text-slate-400 text-sm">Projects Completed</p>
-            </div>
-
-            <div className="glass-card p-6 rounded-2xl flex flex-col items-center text-center hover:-translate-y-2 transition-transform duration-300">
-              <div className="w-12 h-12 bg-cyan-500/20 text-cyan-400 rounded-xl flex items-center justify-center mb-4">
-                <Code2 className="w-6 h-6" />
-              </div>
-              <h3 className="text-white font-bold text-3xl mb-1">{portfolioData.about.stats.technologiesUsed}+</h3>
-              <p className="text-slate-400 text-sm">Technologies Used</p>
-            </div>
-
-            <div className="glass-card p-6 rounded-2xl flex flex-col items-center text-center hover:-translate-y-2 transition-transform duration-300 sm:col-span-2">
-              <div className="w-12 h-12 bg-purple-500/20 text-purple-400 rounded-xl flex items-center justify-center mb-4">
-                <Database className="w-6 h-6" />
-              </div>
-              <h3 className="text-white font-bold text-3xl mb-1">{portfolioData.about.stats.githubContributions}+</h3>
-              <p className="text-slate-400 text-sm">GitHub Contributions</p>
-            </div>
           </motion.div>
         </div>
       </div>

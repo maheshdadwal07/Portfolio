@@ -6,7 +6,7 @@ export const portfolioData = {
     email: "maheshdadwal07@gmail.com",
     phone: "+91-7889002971",
     location: "Hoshiarpur, Punjab, India",
-    github: "https://github.com",
+    github: "https://github.com/maheshdadwal07",
     linkedin: "https://linkedin.com/in/maheshdadwal07",
     resumeLink: "/resume.pdf",
   },
@@ -16,17 +16,12 @@ export const portfolioData = {
       "Built an e-commerce platform with authentication and cart functionality",
       "Developed management and frontend-focused applications",
       "Experience with REST APIs, backend logic, and UI integration"
-    ],
-    stats: {
-      projectsCompleted: 5,
-      technologiesUsed: 12,
-      githubContributions: 150
-    }
+    ]
   },
   skills: {
     frontend: ["React.js", "JavaScript (ES6+)", "Tailwind CSS", "HTML5", "CSS3", "REST API Integration", "Responsive UI Development"],
     backend: ["Node.js", "Express.js", "Java"],
-    database: ["MongoDB", "MySQL"],
+    database: ["MongoDB", "MySQL", "PostgreSQL"],
     tools: ["Git", "GitHub", "Postman", "Vercel", "Linux", "AWS EC2", "AWS S3"],
     concepts: ["REST APIs", "Authentication", "JWT", "MVC Architecture", "State Management", "Data Structures", "Algorithms", "Operating Systems", "DBMS", "Computer Networks"]
   },
@@ -50,7 +45,7 @@ export const portfolioData = {
       role: "Web Development Intern",
       company: "SkillCraft Technology",
       location: "Mumbai, Maharashtra, India",
-      duration: "Sep 2025 - Oct 2025",
+      duration: "Sep 15, 2025 - Oct 2025",
       type: "Internship",
       points: [
         "Built responsive frontend applications including To-Do App, Stopwatch, and interactive web tools using HTML, CSS, and JavaScript.",
@@ -78,6 +73,26 @@ export const portfolioData = {
   ],
   projects: [
     {
+      id: "hirehub",
+      title: "HireHub – Production-Ready Full Stack Job Portal",
+      tagline: "Recruitment Management Platform",
+      description: "Built a recruitment platform with JWT-based authentication, RBAC authorization, and company-level recruiter management.",
+      features: [
+        "Role-based authentication/workflows",
+        "Recruiter/company management",
+        "Job posting and job board",
+        "Job applications",
+        "Profile management",
+        "Resume/media upload handling"
+      ],
+      techStack: ["React.js", "Vite", "Tailwind CSS", "Node.js", "Express.js", "PostgreSQL", "Sequelize", "JWT", "Neon", "Cloudinary"],
+      backendLogic: "Express.js REST APIs using Sequelize ORM to interact with PostgreSQL database, using JWT for authentication.",
+      deployment: "Vercel",
+      liveLink: "https://www.hire-hub.dev/",
+      githubLink: "https://github.com/maheshdadwal07/HireHub",
+      challenges: "Designing scalable database schema for application lifecycles and validating complex user states."
+    },
+    {
       id: "midnight-cravings",
       title: "Midnight Cravings",
       tagline: "MERN E-Commerce Platform",
@@ -88,50 +103,28 @@ export const portfolioData = {
         "Deployed on AWS using EC2 with static assets hosted on S3 and configured networking using VPC",
         "Tested application workflows across multiple user roles to ensure reliable system functionality"
       ],
-      techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "AWS EC2", "AWS S3", "VPC"],
+      techStack: ["Node.js", "Express.js", "MongoDB", "JWT", "Socket.io", "Razorpay", "Cloudinary"],
       backendLogic: "Node.js API servers connected to MongoDB, serving JSON to the React frontend. Authentication implemented with JWT.",
       deployment: "AWS",
-      liveLink: "https://your-live-link.com",
       githubLink: "https://github.com/maheshdadwal07/midnight-cravings",
-      image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&q=80&w=800",
       challenges: "Handling complex user role hierarchies and ensuring secure payment routing."
     },
     {
-      id: "hirehub",
-      title: "HireHub",
-      tagline: "Recruitment Management Platform",
-      description: "Built a recruitment platform with JWT-based authentication, RBAC authorization, and company-level recruiter management.",
+      id: "studysmart-ai",
+      title: "StudySmart AI",
+      tagline: "AI-Powered Study Material Generator",
+      description: "An intelligent SaaS application that generates AI-powered study materials like summaries, smart notes, flashcards, and quizzes from uploaded PDF, DOCX, PPTX, and TXT files.",
       features: [
-        "Application lifecycle system with secure hiring state transitions and ownership validation",
-        "Scalable REST APIs using MySQL, Sequelize, Joi validation, and centralized error handling",
-        "Dynamic frontend built with React and Tailwind CSS for responsive user experiences"
+        "Upload and process multiple document formats (PDF, DOCX, PPTX, TXT)",
+        "AI-powered generation of summaries and smart notes",
+        "Automated creation of flashcards and interactive quizzes",
+        "Secure document handling and processing"
       ],
-      techStack: ["React.js", "Node.js", "Express.js", "MySQL", "Sequelize", "JWT", "Tailwind CSS"],
-      backendLogic: "Express.js REST APIs using Sequelize ORM to interact with MySQL database, using Joi for request validation.",
-      deployment: "Local/Vercel (Pending)",
-      liveLink: "https://your-live-link.com",
-      githubLink: "https://github.com/maheshdadwal07/HireHub",
-      image: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&q=80&w=800",
-      challenges: "Designing scalable database schema for application lifecycles and validating complex user states."
-    },
-    {
-      id: "task-dashboard",
-      title: "Task Management Dashboard",
-      tagline: "Productivity Application",
-      description: "A comprehensive task management dashboard built to help teams organize workflow and track progress.",
-      features: [
-        "Drag-and-drop task boards",
-        "Real-time collaboration features",
-        "Detailed analytics and progress tracking",
-        "Customizable workspaces and tags"
-      ],
-      techStack: ["React.js", "Tailwind CSS", "Firebase", "Framer Motion"],
-      backendLogic: "Serverless backend utilizing Firebase Firestore for real-time data sync and Firebase Auth.",
-      deployment: "Vercel",
-      liveLink: "https://your-live-link.com",
-      githubLink: "https://github.com/maheshdadwal07/task-dashboard",
-      image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=800",
-      challenges: "Implementing smooth drag-and-drop interactions while maintaining state consistency."
+      techStack: ["React.js", "Vite", "Tailwind CSS", "FastAPI", "MongoDB", "OpenAI", "Gemini"],
+      backendLogic: "FastAPI server connecting to MongoDB, orchestrating OpenAI/Gemini for document analysis and generation.",
+      deployment: "Pending",
+      githubLink: "https://github.com/maheshdadwal07/StudySmart-Ai",
+      challenges: "Integrating AI models for consistent structured output from diverse unstructured document formats."
     }
   ]
 };

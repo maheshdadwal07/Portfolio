@@ -25,21 +25,7 @@ const Projects = () => {
           </p>
         </motion.div>
 
-        <motion.div {...fadeUp(0.1)} className="flex flex-wrap gap-2 mb-12">
-          {['all', 'fullstack', 'frontend', 'backend'].map((f) => (
-            <button
-              key={f}
-              onClick={() => setFilter(f)}
-              className={`px-4 py-1.5 border rounded-full text-[0.78rem] transition-all font-syne capitalize ${
-                filter === f 
-                  ? 'bg-[rgba(99,102,241,0.12)] border-accent-primary text-accent-secondary'
-                  : 'bg-transparent border-[rgba(255,255,255,0.07)] text-text-muted hover:bg-[rgba(99,102,241,0.12)] hover:border-accent-primary hover:text-accent-secondary'
-              }`}
-            >
-              {f === 'all' ? 'All' : f === 'api' ? 'API / Backend' : f}
-            </button>
-          ))}
-        </motion.div>
+
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence>
@@ -97,9 +83,11 @@ const Projects = () => {
                     ))}
                   </div>
                   <div className="flex gap-2">
-                    <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="flex-1 text-center py-2 rounded-[7px] text-[0.75rem] font-semibold transition-all bg-accent-primary text-white hover:bg-accent-secondary">
-                      Live Demo
-                    </a>
+                    {project.liveLink && (
+                      <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="flex-1 text-center py-2 rounded-[7px] text-[0.75rem] font-semibold transition-all bg-accent-primary text-white hover:bg-accent-secondary">
+                        Live Demo
+                      </a>
+                    )}
                     <a href={project.githubLink} target="_blank" rel="noopener noreferrer" className="flex-1 text-center py-2 rounded-[7px] text-[0.75rem] font-semibold transition-all border border-[rgba(255,255,255,0.07)] text-text-muted hover:border-accent-primary hover:text-accent-secondary">
                       GitHub
                     </a>

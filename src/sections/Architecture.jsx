@@ -63,14 +63,27 @@ const Architecture = () => {
 
           <div className="hidden md:flex items-center justify-center text-xl text-accent-primary animate-[arrow-pulse_1.5s_ease-in-out_infinite]">→</div>
 
-          <div className="bg-card-primary border border-[rgba(74,222,128,0.2)] rounded-[14px] p-5 text-center transition-all hover:border-[rgba(74,222,128,0.3)] hover:shadow-[0_0_30px_rgba(74,222,128,0.1)] relative z-10">
-            <div className="text-3xl mb-2.5">🍃</div>
-            <div className="text-[0.82rem] font-bold mb-1">MongoDB Atlas</div>
-            <div className="text-[0.65rem] text-text-muted font-mono mb-2">NoSQL + Mongoose</div>
-            <div className="flex flex-col gap-1">
-              <span className="text-[0.6rem] font-mono px-1.5 py-0.5 rounded-[3px] bg-[rgba(74,222,128,0.08)] text-[#4ade80]">Schemas</span>
-              <span className="text-[0.6rem] font-mono px-1.5 py-0.5 rounded-[3px] bg-[rgba(74,222,128,0.08)] text-[#4ade80]">Aggregation</span>
-              <span className="text-[0.6rem] font-mono px-1.5 py-0.5 rounded-[3px] bg-[rgba(74,222,128,0.08)] text-[#4ade80]">Indexing</span>
+          <div className="flex flex-col gap-4">
+            <div className="bg-card-primary border border-[rgba(74,222,128,0.2)] rounded-[14px] p-5 text-center transition-all hover:border-[rgba(74,222,128,0.3)] hover:shadow-[0_0_30px_rgba(74,222,128,0.1)] relative z-10">
+              <div className="text-3xl mb-2.5">🍃</div>
+              <div className="text-[0.82rem] font-bold mb-1">MongoDB Atlas</div>
+              <div className="text-[0.65rem] text-text-muted font-mono mb-2">NoSQL + Mongoose</div>
+              <div className="flex flex-col gap-1">
+                <span className="text-[0.6rem] font-mono px-1.5 py-0.5 rounded-[3px] bg-[rgba(74,222,128,0.08)] text-[#4ade80]">Schemas</span>
+                <span className="text-[0.6rem] font-mono px-1.5 py-0.5 rounded-[3px] bg-[rgba(74,222,128,0.08)] text-[#4ade80]">Aggregation</span>
+                <span className="text-[0.6rem] font-mono px-1.5 py-0.5 rounded-[3px] bg-[rgba(74,222,128,0.08)] text-[#4ade80]">Indexing</span>
+              </div>
+            </div>
+            
+            <div className="bg-card-primary border border-[rgba(59,130,246,0.2)] rounded-[14px] p-5 text-center transition-all hover:border-[rgba(59,130,246,0.3)] hover:shadow-[0_0_30px_rgba(59,130,246,0.1)] relative z-10">
+              <div className="text-3xl mb-2.5">🐬</div>
+              <div className="text-[0.82rem] font-bold mb-1">MySQL</div>
+              <div className="text-[0.65rem] text-text-muted font-mono mb-2">Relational SQL</div>
+              <div className="flex flex-col gap-1">
+                <span className="text-[0.6rem] font-mono px-1.5 py-0.5 rounded-[3px] bg-[rgba(59,130,246,0.08)] text-[#60a5fa]">Tables</span>
+                <span className="text-[0.6rem] font-mono px-1.5 py-0.5 rounded-[3px] bg-[rgba(59,130,246,0.08)] text-[#60a5fa]">Joins</span>
+                <span className="text-[0.6rem] font-mono px-1.5 py-0.5 rounded-[3px] bg-[rgba(59,130,246,0.08)] text-[#60a5fa]">Queries</span>
+              </div>
             </div>
           </div>
 

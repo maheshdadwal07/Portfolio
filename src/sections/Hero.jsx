@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { Mail } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
+import { useGithubStats } from '../hooks/useGithubStats';
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 30 },
@@ -12,6 +13,8 @@ const fadeUp = (delay = 0) => ({
 
 const Hero = () => {
   const { personalInfo } = portfolioData;
+  const githubUsername = personalInfo.github.split('/').pop() || 'maheshdadwal07';
+  const stats = useGithubStats(githubUsername);
 
   return (
     <section id="hero" className="min-h-screen pt-20 flex items-center w-full relative z-10">
@@ -58,12 +61,12 @@ const Hero = () => {
             
             <div className="flex gap-8">
               <div className="text-center">
-                <div className="text-[1.6rem] font-extrabold text-gradient">12+</div>
-                <div className="text-[0.72rem] text-text-muted font-mono">Projects</div>
+                <div className="text-[1.6rem] font-extrabold text-gradient">8.7</div>
+                <div className="text-[0.72rem] text-text-muted font-mono">CGPA</div>
               </div>
               <div className="text-center">
-                <div className="text-[1.6rem] font-extrabold text-gradient">2yr</div>
-                <div className="text-[0.72rem] text-text-muted font-mono">Building</div>
+                <div className="text-[1.6rem] font-extrabold text-gradient">2027</div>
+                <div className="text-[0.72rem] text-text-muted font-mono">Graduation</div>
               </div>
             </div>
           </motion.div>
@@ -84,19 +87,25 @@ const Hero = () => {
               </div>
               <div className="grid grid-cols-3 gap-2 mb-3">
                 <div className="bg-[rgba(99,102,241,0.07)] border border-[rgba(99,102,241,0.12)] rounded-lg p-2">
-                  <div className="text-[0.95rem] font-bold text-text-main">98%</div>
-                  <div className="text-[0.62rem] text-text-muted font-mono">Uptime</div>
+                  <div className="text-[0.95rem] font-bold text-text-main">
+                    {stats.loading ? <span className="animate-pulse opacity-50">...</span> : stats.publicRepos}
+                  </div>
+                  <div className="text-[0.62rem] text-text-muted font-mono">Repos</div>
                 </div>
                 <div className="bg-[rgba(99,102,241,0.07)] border border-[rgba(99,102,241,0.12)] rounded-lg p-2">
-                  <div className="text-[0.95rem] font-bold text-text-main">1.2k</div>
-                  <div className="text-[0.62rem] text-text-muted font-mono">Users</div>
+                  <div className="text-[0.95rem] font-bold text-text-main">
+                    {stats.loading ? <span className="animate-pulse opacity-50">...</span> : stats.commits}
+                  </div>
+                  <div className="text-[0.62rem] text-text-muted font-mono">Commits</div>
                 </div>
                 <div className="bg-[rgba(99,102,241,0.07)] border border-[rgba(99,102,241,0.12)] rounded-lg p-2">
-                  <div className="text-[0.95rem] font-bold text-text-main">42ms</div>
-                  <div className="text-[0.62rem] text-text-muted font-mono">P95 Lat</div>
+                  <div className="text-[0.95rem] font-bold text-text-main">
+                    {stats.loading ? <span className="animate-pulse opacity-50">...</span> : stats.activeDays}
+                  </div>
+                  <div className="text-[0.62rem] text-text-muted font-mono">Active Days</div>
                 </div>
               </div>
-              <div className="text-[0.65rem] font-mono text-text-muted mb-1.5">API Requests / Day</div>
+              <div className="text-[0.65rem] font-mono text-text-muted mb-1.5">GitHub Metrics</div>
               <div className="h-[60px] flex items-end gap-1 pt-2 border-t border-[rgba(255,255,255,0.07)]">
                 <div className="rounded-t-[3px] flex-1 bg-[rgba(99,102,241,0.3)] transition-all duration-500 h-[40%]"></div>
                 <div className="rounded-t-[3px] flex-1 bg-[rgba(99,102,241,0.3)] transition-all duration-500 h-[65%]"></div>

@@ -41,26 +41,23 @@ const Projects = () => {
               >
                 <div className="absolute inset-0 rounded-[16px] bg-[radial-gradient(circle_at_50%_50%,rgba(99,102,241,0.06),transparent_60%)] opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-0"></div>
                 
-                {/* Mock Visual (Instead of real image for the cyber look) */}
-                <div className="h-[180px] bg-gradient-to-br from-[#0a1628] to-[#0d2044] relative overflow-hidden flex items-center justify-center z-10">
-                  <div className="w-[85%] h-[80%] bg-[rgba(5,8,22,0.8)] border border-[rgba(255,255,255,0.07)] rounded-[10px] flex flex-col overflow-hidden">
-                    <div className="h-[26px] bg-[rgba(255,255,255,0.03)] border-b border-[rgba(255,255,255,0.07)] flex items-center px-2.5 gap-1.5">
-                      <div className="w-[7px] h-[7px] rounded-full bg-[#f87171]"></div>
-                      <div className="w-[7px] h-[7px] rounded-full bg-[#fbbf24]"></div>
-                      <div className="w-[7px] h-[7px] rounded-full bg-[#34d399]"></div>
-                      <span className="text-[0.58rem] text-text-muted ml-1.5 font-mono">app.live.com</span>
-                    </div>
-                    <div className="flex-1 grid grid-cols-[2fr_1fr] gap-1.5 p-2">
-                       <div className="flex flex-col gap-1.5">
-                          <div className="bg-[rgba(99,102,241,0.18)] rounded-[4px] flex-1 max-h-[30px]"></div>
-                          <div className="bg-[rgba(99,102,241,0.07)] rounded-[4px] flex-1 max-h-[20px]"></div>
-                       </div>
-                       <div className="flex flex-col gap-1.5">
-                          <div className="bg-[rgba(99,102,241,0.07)] rounded-[4px] flex-1 max-h-[25px]"></div>
-                          <div className="bg-[rgba(99,102,241,0.18)] rounded-[4px] flex-1 max-h-[60px]"></div>
-                       </div>
-                    </div>
-                  </div>
+                {/* Project Image */}
+                <div className="relative w-full h-[230px] overflow-hidden z-10 border-b border-[rgba(255,255,255,0.07)] bg-[#0a1628]">
+                  <img 
+                    src={project.image} 
+                    alt={project.imageAlt} 
+                    className={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${
+                      project.id === 'midnight-cravings' 
+                        ? 'object-contain object-center p-2' 
+                        : project.id === 'hirehub'
+                        ? 'object-contain object-center p-3'
+                        : project.id === 'studysmart-ai'
+                        ? 'object-contain object-center p-3'
+                        : 'object-cover object-top'
+                    }`}
+                  />
+                  {/* Subtle darkening overlay to integrate bright screenshots into dark theme */}
+                  <div className="absolute inset-0 bg-[#0a1628]/5 pointer-events-none mix-blend-multiply"></div>
                 </div>
 
                 <div className="p-5 relative z-10">
@@ -68,7 +65,7 @@ const Projects = () => {
                     <div>
                       <div className="text-[1rem] font-bold tracking-[-0.02em]">{project.title}</div>
                       <div className="inline-block text-[0.62rem] font-mono text-accent-secondary bg-[rgba(99,102,241,0.1)] px-2 py-0.5 rounded-full mt-1">
-                        Full Stack
+                        {project.category || 'Full Stack'}
                       </div>
                     </div>
                   </div>

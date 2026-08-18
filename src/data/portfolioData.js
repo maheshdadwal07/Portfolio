@@ -74,8 +74,11 @@ export const portfolioData = {
   projects: [
     {
       id: "hirehub",
-      title: "HireHub – Production-Ready Full Stack Job Portal",
+      title: "HireHub – Production-Ready Job Portal",
       tagline: "Recruitment Management Platform",
+      category: "Recruitment Platform",
+      image: "/projects/hirehub.png",
+      imageAlt: "HireHub recruitment platform landing page",
       description: "Built a recruitment platform with JWT-based authentication, RBAC authorization, and company-level recruiter management.",
       features: [
         "Role-based authentication/workflows",
@@ -96,6 +99,9 @@ export const portfolioData = {
       id: "midnight-cravings",
       title: "Midnight Cravings",
       tagline: "MERN E-Commerce Platform",
+      category: "E-Commerce Platform",
+      image: "/projects/midnight-cravings.png",
+      imageAlt: "Midnight Cravings e-commerce platform landing page",
       description: "Built a full-stack MERN-based e-commerce platform addressing hostel-based food ordering use cases.",
       features: [
         "REST APIs for product listing, cart management, order processing, and authentication",
@@ -113,6 +119,9 @@ export const portfolioData = {
       id: "studysmart-ai",
       title: "StudySmart AI",
       tagline: "AI-Powered Study Material Generator",
+      category: "AI Study Platform",
+      image: "/projects/studysmart-ai.png",
+      imageAlt: "StudySmart AI study platform landing page",
       description: "An intelligent SaaS application that generates AI-powered study materials like summaries, smart notes, flashcards, and quizzes from uploaded PDF, DOCX, PPTX, and TXT files.",
       features: [
         "Upload and process multiple document formats (PDF, DOCX, PPTX, TXT)",

@@ -31,7 +31,7 @@ const pillars = [
   },
 ];
 
-const BeyondCode = () => {
+const BeyondCode = ({ onOpenFitness }) => {
   const { personalInfo } = portfolioData;
 
   return (
@@ -71,8 +71,12 @@ const BeyondCode = () => {
               {personalInfo.fitnessSite && (
                 <a
                   href={personalInfo.fitnessSite}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  onClick={(e) => {
+                    if (onOpenFitness) {
+                      e.preventDefault();
+                      onOpenFitness();
+                    }
+                  }}
                   className="btn-pill"
                 >
                   Fitness &amp; Transformation

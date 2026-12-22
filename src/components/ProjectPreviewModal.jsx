@@ -174,17 +174,29 @@ const ProjectDetailsView = ({ project }) => (
     <div className="max-w-[1040px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
       {/* Left: High-res Screenshot & Actions */}
       <div className="lg:col-span-6">
-        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/[0.08] bg-[#141414]">
-          <img
-            src={project.image}
-            alt={project.imageAlt}
-            className="w-full h-full object-cover object-top scale-[1.01]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/5"
-          />
-        </div>
+        {project.image ? (
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/[0.08] bg-[#141414]">
+            <img
+              src={project.image}
+              alt={project.imageAlt || project.title}
+              className="w-full h-full object-cover object-top scale-[1.01]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/5"
+            />
+          </div>
+        ) : (
+          <div className="relative aspect-[16/10] w-full rounded-lg border border-white/[0.08] bg-[#141414] flex flex-col items-center justify-center p-6 text-center">
+            <Globe size={28} className="text-[#D71920] mb-3" />
+            <p className="text-[0.95rem] font-medium text-[#F5F5F5]">{project.title}</p>
+            {project.liveLink && (
+              <p className="mt-1 font-mono text-[0.72rem] text-[#71717A] break-all">
+                {project.liveLink.replace(/^https?:\/\//, '')}
+              </p>
+            )}
+          </div>
+        )}
 
         {!project.liveLink && (
           <div className="mt-4 flex items-start gap-2.5 p-3.5 rounded-lg bg-[#141414] border border-white/[0.07] text-[0.78rem] text-[#A1A1AA]">
@@ -283,21 +295,23 @@ const ProjectDetailsView = ({ project }) => (
           </div>
         )}
 
-        <div className="pt-4 border-t border-white/[0.08]">
-          <h5 className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-[#71717A] mb-3">
-            Technology Stack
-          </h5>
-          <div className="flex flex-wrap gap-1.5">
-            {project.techStack.map((tech, i) => (
-              <span
-                key={i}
-                className="font-mono text-[0.7rem] px-2.5 py-1 bg-[#141414] border border-white/[0.08] text-[#D4D4D8] rounded"
-              >
-                {tech}
-              </span>
-            ))}
+        {project.techStack?.length > 0 && (
+          <div className="pt-4 border-t border-white/[0.08]">
+            <h5 className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-[#71717A] mb-3">
+              Technology Stack
+            </h5>
+            <div className="flex flex-wrap gap-1.5">
+              {project.techStack.map((tech, i) => (
+                <span
+                  key={i}
+                  className="font-mono text-[0.7rem] px-2.5 py-1 bg-[#141414] border border-white/[0.08] text-[#D4D4D8] rounded"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   </div>

@@ -12,9 +12,17 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] },
 });
 
-const Projects = () => {
+const Projects = ({ onOpenProject }) => {
   const [selectedIndex, setSelectedIndex] = useState(null);
   const { projects } = portfolioData;
+
+  const handleOpen = (index) => {
+    if (onOpenProject) {
+      onOpenProject(index);
+    } else {
+      setSelectedIndex(index);
+    }
+  };
 
   return (
     <section id="projects" className="relative z-10 w-full py-24 lg:py-32 border-t border-white/[0.06]">
@@ -45,11 +53,11 @@ const Projects = () => {
             <motion.article
               key={project.id}
               {...fadeUp(0.08 * index)}
-              onClick={() => setSelectedIndex(index)}
+              onClick={() => handleOpen(index)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
-                  setSelectedIndex(index);
+                  handleOpen(index);
                 }
               }}
               tabIndex={0}
@@ -137,7 +145,7 @@ const Projects = () => {
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
-                      setSelectedIndex(index);
+                      handleOpen(index);
                     }}
                     className="inline-flex items-center gap-1.5 text-[0.78rem] font-medium text-[#F5F5F5] hover:text-[#D71920] transition-colors cursor-pointer"
                   >
@@ -164,13 +172,15 @@ const Projects = () => {
         </div>
       </div>
 
-      {/* Interactive Fullscreen / Prev-Next Preview Modal */}
-      <ProjectPreviewModal
-        projects={projects}
-        activeIndex={selectedIndex}
-        onClose={() => setSelectedIndex(null)}
-        onNavigate={(nextIdx) => setSelectedIndex(nextIdx)}
-      />
+      {/* Local fallback preview modal when Projects is rendered standalone */}
+      {!onOpenProject && (
+        <ProjectPreviewModal
+          projects={projects}
+          activeIndex={selectedIndex}
+          onClose={() => setSelectedIndex(null)}
+          onNavigate={(nextIdx) => setSelectedIndex(nextIdx)}
+        />
+      )}
     </section>
   );
 };

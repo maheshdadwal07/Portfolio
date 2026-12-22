@@ -13,11 +13,45 @@ import Github from './sections/Github';
 import BeyondCode from './sections/BeyondCode';
 import Contact from './sections/Contact';
 import Footer from './components/Footer';
+import ProjectPreviewModal from './components/ProjectPreviewModal';
+import { portfolioData } from './data/portfolioData';
 
 const navSectionIds = ['home', 'about', 'projects', 'beyond-code', 'contact'];
 
+const fitnessPreviewItem = {
+  id: 'fitness',
+  title: 'Fitness & Transformation',
+  tagline: 'Discipline beyond development.',
+  category: 'Beyond Code',
+  description:
+    'Strength training and personal fitness journey focused on consistency, discipline, and long-term self-improvement.',
+  deployment: 'Live',
+  liveLink: portfolioData.personalInfo.fitnessSite,
+};
+
 function App() {
   const [activeSection, setActiveSection] = useState('home');
+  const [previewState, setPreviewState] = useState({
+    items: portfolioData.projects,
+    index: null,
+  });
+
+  const openProjectPreview = (index) => {
+    setPreviewState({ items: portfolioData.projects, index });
+  };
+
+  const openFitnessPreview = () => {
+    const items = [...portfolioData.projects, fitnessPreviewItem];
+    setPreviewState({ items, index: items.length - 1 });
+  };
+
+  const closePreview = () => {
+    setPreviewState((prev) => ({ ...prev, index: null }));
+  };
+
+  const navigatePreview = (nextIndex) => {
+    setPreviewState((prev) => ({ ...prev, index: nextIndex }));
+  };
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 120,
@@ -159,16 +193,24 @@ function App() {
         <main className="relative z-10 w-full flex flex-col">
           <Hero activeSection={activeSection} />
           <About />
-          <Projects />
+          <Projects onOpenProject={openProjectPreview} />
           <Architecture />
           <Skills />
           <Experience />
           <Github />
-          <BeyondCode />
+          <BeyondCode onOpenFitness={openFitnessPreview} />
           <Contact />
         </main>
 
-        <Footer />
+        <Footer onOpenFitness={openFitnessPreview} />
+
+        {/* Shared Interactive Preview Modal for Projects & Fitness */}
+        <ProjectPreviewModal
+          projects={previewState.items}
+          activeIndex={previewState.index}
+          onClose={closePreview}
+          onNavigate={navigatePreview}
+        />
       </div>
     </HelmetProvider>
   );

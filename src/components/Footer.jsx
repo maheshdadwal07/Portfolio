@@ -1,6 +1,6 @@
 import { portfolioData } from '../data/portfolioData';
 
-const Footer = () => {
+const Footer = ({ onOpenFitness }) => {
   const { personalInfo } = portfolioData;
 
   return (
@@ -57,8 +57,12 @@ const Footer = () => {
           {personalInfo.fitnessSite && (
             <a
               href={personalInfo.fitnessSite}
-              target="_blank"
-              rel="noopener noreferrer"
+              onClick={(e) => {
+                if (onOpenFitness) {
+                  e.preventDefault();
+                  onOpenFitness();
+                }
+              }}
               className="hover:text-[#D71920] transition-colors"
             >
               Fitness

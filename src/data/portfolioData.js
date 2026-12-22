@@ -1,13 +1,18 @@
 export const portfolioData = {
   personalInfo: {
     name: "Mahesh Dadwal",
-    role: "Full Stack Developer (MERN)",
+    role: "Software Developer | Full Stack Developer",
+    specialization: "Full Stack Developer (MERN)",
     shortIntro: "I build scalable web applications and modern user experiences using MERN stack technologies.",
     email: "maheshdadwal07@gmail.com",
     phone: "+91-7889002971",
     location: "Hoshiarpur, Punjab, India",
     github: "https://github.com/maheshdadwal07",
     linkedin: "https://linkedin.com/in/maheshdadwal07",
+    instagram: "https://www.instagram.com/maheshdadwal07/",
+    youtube: "https://www.youtube.com/@MaheshDadwal07",
+    personalHub: "https://maheshdadwal07.me/",
+    fitnessSite: "https://mahesh-dadwal.vercel.app/",
     resumeLink: "/resume.pdf",
   },
   about: {
@@ -131,7 +136,8 @@ export const portfolioData = {
       ],
       techStack: ["React.js", "Vite", "Tailwind CSS", "FastAPI", "MongoDB", "OpenAI", "Gemini"],
       backendLogic: "FastAPI server connecting to MongoDB, orchestrating OpenAI/Gemini for document analysis and generation.",
-      deployment: "Pending",
+      deployment: "Live",
+      liveLink: "https://studysmart.hire-hub.dev/",
       githubLink: "https://github.com/maheshdadwal07/StudySmart-Ai",
       challenges: "Integrating AI models for consistent structured output from diverse unstructured document formats."
     }

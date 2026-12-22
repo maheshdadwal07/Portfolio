@@ -1,156 +1,205 @@
-import React from 'react';
 import { motion } from 'framer-motion';
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
-import { Mail } from 'lucide-react';
+import { ArrowDown, Mail } from 'lucide-react';
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
 import { portfolioData } from '../data/portfolioData';
-import { useGithubStats } from '../hooks/useGithubStats';
 
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 30 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] },
-});
+const railSections = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'beyond-code', label: 'Beyond Code' },
+  { id: 'contact', label: 'Contact' },
+];
 
-const Hero = () => {
+const Hero = ({ activeSection = 'home' }) => {
   const { personalInfo } = portfolioData;
-  const githubUsername = personalInfo.github.split('/').pop() || 'maheshdadwal07';
-  const stats = useGithubStats(githubUsername);
+
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
-    <section id="hero" className="min-h-screen pt-20 flex items-center w-full relative z-10">
-      <div className="max-w-[1160px] mx-auto px-8 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center w-full">
-          
-          {/* LEFT SIDE */}
-          <motion.div {...fadeUp(0)}>
-            <div className="flex items-center gap-2.5 font-mono text-[0.78rem] text-accent-teal mb-5">
-              <span className="w-7 h-px bg-accent-teal"></span>
-              Available for new opportunities
-            </div>
-            
-            <h1 className="text-[clamp(2.6rem,5vw,4rem)] font-extrabold tracking-[-0.04em] leading-[1.05] mb-2">
-              Hey, I'm<br />
-              <span className="text-gradient">{personalInfo.name}.</span>
-            </h1>
-            
-            <p className="text-[1.05rem] text-text-muted font-mono mb-5">
-              // <span className="text-accent-secondary">{personalInfo.role}</span>
-            </p>
-            
-            <p className="text-[0.95rem] text-text-muted leading-[1.7] max-w-[440px] mb-8">
-              {personalInfo.shortIntro || "I architect and ship production-grade web applications — from performant React frontends to scalable Node.js APIs backed by MongoDB. I write clean code, sweat the details, and care deeply about what ships."}
-            </p>
-            
-            <div className="flex flex-wrap gap-3 mb-8">
-              <a href="#projects" className="btn-primary">View Projects →</a>
-              <a href={personalInfo.resumeLink} target="_blank" rel="noopener noreferrer" className="btn-outline">⬇ Download Resume</a>
-              <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="btn-outline">GitHub ↗</a>
-            </div>
-            
-            <div className="flex gap-3 mb-10">
-              <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="w-9 h-9 flex items-center justify-center border border-[rgba(255,255,255,0.07)] rounded-lg text-text-muted text-[0.9rem] transition-all hover:border-accent-primary hover:text-accent-primary hover:bg-[rgba(99,102,241,0.08)]">
-                <FaGithub size={16} />
-              </a>
-              <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="w-9 h-9 flex items-center justify-center border border-[rgba(255,255,255,0.07)] rounded-lg text-text-muted text-[0.9rem] transition-all hover:border-accent-primary hover:text-accent-primary hover:bg-[rgba(99,102,241,0.08)]">
-                <FaLinkedin size={16} />
-              </a>
-              <a href={`mailto:${personalInfo.email}`} className="w-9 h-9 flex items-center justify-center border border-[rgba(255,255,255,0.07)] rounded-lg text-text-muted text-[0.9rem] transition-all hover:border-accent-primary hover:text-accent-primary hover:bg-[rgba(99,102,241,0.08)]">
-                <Mail size={16} />
-              </a>
-            </div>
-            
-            <div className="flex gap-8">
-              <div className="text-center">
-                <div className="text-[1.6rem] font-extrabold text-gradient">8.7</div>
-                <div className="text-[0.72rem] text-text-muted font-mono">CGPA</div>
-              </div>
-              <div className="text-center">
-                <div className="text-[1.6rem] font-extrabold text-gradient">2027</div>
-                <div className="text-[0.72rem] text-text-muted font-mono">Graduation</div>
-              </div>
-            </div>
-          </motion.div>
+    <section
+      id="home"
+      className="relative w-full min-h-[100svh] bg-[#090909] flex flex-col justify-between overflow-x-clip"
+    >
+      {/* Subtle deep crimson ambient light behind portrait */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-[12%] right-[-5%] lg:right-[6%] w-[420px] sm:w-[560px] lg:w-[680px] h-[420px] sm:h-[560px] lg:h-[680px] rounded-full bg-[radial-gradient(circle,rgba(101,13,21,0.42)_0%,rgba(215,25,32,0.08)_38%,transparent_70%)] blur-2xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#090909] to-transparent z-[4]"
+      />
 
-          {/* RIGHT VISUAL */}
-          <motion.div {...fadeUp(0.2)} className="relative h-[340px] lg:h-[460px]">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.12)_0%,transparent_70%)] pointer-events-none"></div>
+      {/* Main Hero Grid */}
+      <div className="relative z-10 flex-1 w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14 pt-24 sm:pt-28 lg:pt-20 pb-8 flex items-center">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+          {/* LEFT: Minimal Typographic Identity */}
+          <div className="lg:col-span-6 order-2 lg:order-1 pb-6 lg:pb-0">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              className="flex items-stretch gap-5 sm:gap-7"
+            >
+              {/* Crisp Vertical Accent Line (inspired by reference) */}
+              <div
+                aria-hidden="true"
+                className="w-[1.5px] shrink-0 bg-gradient-to-b from-[#D71920] via-white/45 to-white/10 mt-2 mb-1"
+              />
 
-            {/* Dashboard Card */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-[55%] -translate-y-1/2 w-[320px] bg-[rgba(13,21,38,0.9)] border border-[rgba(255,255,255,0.07)] rounded-[16px] p-[1.2rem] backdrop-blur-[10px]">
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex gap-1.5">
-                  <div className="w-[9px] h-[9px] rounded-full bg-[#f87171]"></div>
-                  <div className="w-[9px] h-[9px] rounded-full bg-[#fbbf24]"></div>
-                  <div className="w-[9px] h-[9px] rounded-full bg-[#34d399]"></div>
+              <div className="min-w-0">
+                <h1 className="text-[clamp(2.35rem,5.4vw,4.35rem)] font-semibold tracking-[-0.035em] leading-[1.04] text-[#F5F5F5]">
+                  {personalInfo.name}
+                  <span className="text-[#D71920]">.</span>
+                </h1>
+
+                <p className="mt-3 text-[clamp(0.92rem,1.4vw,1.1rem)] font-normal tracking-[0.015em] text-[#A1A1AA]">
+                  Software Developer <span className="text-[#D71920] mx-1.5">|</span> Full Stack Developer
+                </p>
+
+                <p className="mt-5 text-[0.92rem] sm:text-[0.96rem] leading-[1.68] text-[#A1A1AA]/90 max-w-[420px]">
+                  {personalInfo.shortIntro}
+                </p>
+
+                {/* Primary & Secondary Pill CTAs */}
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('projects')}
+                    className="btn-pill-primary"
+                  >
+                    View Projects
+                  </button>
+                  <a
+                    href={personalInfo.resumeLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-pill"
+                  >
+                    View Resume
+                  </a>
                 </div>
-                <span className="text-[0.72rem] font-mono text-text-muted">project-dashboard · live</span>
+
+                {/* Minimal Social Icon Links */}
+                <div className="mt-7 flex items-center gap-3">
+                  <a
+                    href={personalInfo.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub profile"
+                    title="GitHub"
+                    className="w-9 h-9 rounded-full border border-white/12 flex items-center justify-center text-[#A1A1AA] hover:text-[#F5F5F5] hover:border-[#D71920] transition-colors duration-200"
+                  >
+                    <FaGithub size={15} />
+                  </a>
+                  <a
+                    href={personalInfo.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn profile"
+                    title="LinkedIn"
+                    className="w-9 h-9 rounded-full border border-white/12 flex items-center justify-center text-[#A1A1AA] hover:text-[#F5F5F5] hover:border-[#D71920] transition-colors duration-200"
+                  >
+                    <FaLinkedinIn size={14} />
+                  </a>
+                  <a
+                    href={`mailto:${personalInfo.email}`}
+                    aria-label="Send email"
+                    title={personalInfo.email}
+                    className="w-9 h-9 rounded-full border border-white/12 flex items-center justify-center text-[#A1A1AA] hover:text-[#F5F5F5] hover:border-[#D71920] transition-colors duration-200"
+                  >
+                    <Mail size={15} strokeWidth={1.75} />
+                  </a>
+                  <span className="hidden sm:inline-block w-8 h-px bg-white/15 ml-1" aria-hidden="true" />
+                  <a
+                    href={`mailto:${personalInfo.email}`}
+                    className="hidden sm:inline-block font-mono text-[0.72rem] text-[#71717A] hover:text-[#F5F5F5] transition-colors tracking-[0.02em]"
+                  >
+                    {personalInfo.email}
+                  </a>
+                </div>
               </div>
-              <div className="grid grid-cols-3 gap-2 mb-3">
-                <div className="bg-[rgba(99,102,241,0.07)] border border-[rgba(99,102,241,0.12)] rounded-lg p-2">
-                  <div className="text-[0.95rem] font-bold text-text-main">
-                    {stats.loading ? <span className="animate-pulse opacity-50">...</span> : stats.publicRepos}
-                  </div>
-                  <div className="text-[0.62rem] text-text-muted font-mono">Repos</div>
-                </div>
-                <div className="bg-[rgba(99,102,241,0.07)] border border-[rgba(99,102,241,0.12)] rounded-lg p-2">
-                  <div className="text-[0.95rem] font-bold text-text-main">
-                    {stats.loading ? <span className="animate-pulse opacity-50">...</span> : stats.commits}
-                  </div>
-                  <div className="text-[0.62rem] text-text-muted font-mono">Commits</div>
-                </div>
-                <div className="bg-[rgba(99,102,241,0.07)] border border-[rgba(99,102,241,0.12)] rounded-lg p-2">
-                  <div className="text-[0.95rem] font-bold text-text-main">
-                    {stats.loading ? <span className="animate-pulse opacity-50">...</span> : stats.activeDays}
-                  </div>
-                  <div className="text-[0.62rem] text-text-muted font-mono">Active Days</div>
-                </div>
-              </div>
-              <div className="text-[0.65rem] font-mono text-text-muted mb-1.5">GitHub Metrics</div>
-              <div className="h-[60px] flex items-end gap-1 pt-2 border-t border-[rgba(255,255,255,0.07)]">
-                <div className="rounded-t-[3px] flex-1 bg-[rgba(99,102,241,0.3)] transition-all duration-500 h-[40%]"></div>
-                <div className="rounded-t-[3px] flex-1 bg-[rgba(99,102,241,0.3)] transition-all duration-500 h-[65%]"></div>
-                <div className="rounded-t-[3px] flex-1 bg-[rgba(99,102,241,0.3)] transition-all duration-500 h-[50%]"></div>
-                <div className="rounded-t-[3px] flex-1 bg-[rgba(99,102,241,0.3)] transition-all duration-500 h-[80%]"></div>
-                <div className="rounded-t-[3px] flex-1 bg-accent-primary transition-all duration-500 h-[95%]"></div>
-                <div className="rounded-t-[3px] flex-1 bg-[rgba(99,102,241,0.3)] transition-all duration-500 h-[70%]"></div>
-                <div className="rounded-t-[3px] flex-1 bg-[rgba(99,102,241,0.3)] transition-all duration-500 h-[85%]"></div>
-                <div className="rounded-t-[3px] flex-1 bg-accent-primary transition-all duration-500 h-[75%]"></div>
-              </div>
+            </motion.div>
+          </div>
+
+          {/* RIGHT: Actual Portrait Seamlessly Blended */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.985 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.95, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6 order-1 lg:order-2 relative flex justify-center lg:justify-end items-end"
+          >
+            <div className="relative w-full max-w-[330px] sm:max-w-[400px] lg:max-w-[540px] aspect-[3/4] mx-auto lg:mx-0 lg:-mr-6">
+              {/* Atmospheric crimson rim halo blending behind portrait */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-4 bg-[radial-gradient(ellipse_at_28%_48%,rgba(101,13,21,0.38)_0%,rgba(215,25,32,0.06)_42%,transparent_72%)]"
+              />
+              <img
+                src="/images/mahesh-portrait.jpg"
+                alt="Mahesh Dadwal - Software Developer and Full Stack Developer"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                className="relative z-10 w-full h-full object-cover object-top portrait-blend select-none"
+              />
             </div>
-
-            {/* Terminal Card */}
-            <div className="absolute top-[20px] right-[-20px] w-[220px] bg-[rgba(13,21,38,0.9)] border border-[rgba(255,255,255,0.07)] rounded-[16px] p-[1.2rem] backdrop-blur-[10px] font-mono text-[0.65rem] hidden lg:block">
-              <div className="flex items-center gap-1.5 mb-2">
-                <div className="flex gap-1.5">
-                  <div className="w-[7px] h-[7px] rounded-full bg-[#f87171]"></div>
-                  <div className="w-[7px] h-[7px] rounded-full bg-[#fbbf24]"></div>
-                  <div className="w-[7px] h-[7px] rounded-full bg-[#34d399]"></div>
-                </div>
-                <span className="text-[0.6rem] text-text-muted">zsh</span>
-              </div>
-              <div className="mb-1 text-text-muted"><span className="text-accent-green">$ npm run dev</span></div>
-              <div className="mb-1 text-accent-teal">✓ Ready on localhost:3000</div>
-              <div className="mb-1 text-text-muted"><span className="text-accent-green">$ git push origin main</span></div>
-              <div className="mb-1 text-accent-teal">Deployed to Vercel ✓</div>
-              <div className="text-text-muted">$ <span className="inline-block w-[7px] h-[11px] bg-accent-green animate-[blink_1.2s_infinite]"></span></div>
-            </div>
-
-            {/* Stack Badges */}
-            <div className="absolute bottom-[10px] left-[-10px] flex flex-wrap gap-1.5 w-[200px]">
-              <div className="flex items-center gap-1.5 bg-[rgba(13,21,38,0.95)] border border-[rgba(255,255,255,0.07)] rounded-full px-2.5 py-1 text-[0.65rem] font-mono text-text-muted animate-[float-y_3s_ease-in-out_infinite]">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#61DAFB]"></div>React
-              </div>
-              <div className="flex items-center gap-1.5 bg-[rgba(13,21,38,0.95)] border border-[rgba(255,255,255,0.07)] rounded-full px-2.5 py-1 text-[0.65rem] font-mono text-text-muted animate-[float-y_3s_ease-in-out_infinite] [animation-delay:0.4s]">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#68A063]"></div>Node.js
-              </div>
-              <div className="flex items-center gap-1.5 bg-[rgba(13,21,38,0.95)] border border-[rgba(255,255,255,0.07)] rounded-full px-2.5 py-1 text-[0.65rem] font-mono text-text-muted animate-[float-y_3s_ease-in-out_infinite] [animation-delay:0.8s]">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#47A248]"></div>MongoDB
-              </div>
-            </div>
-
           </motion.div>
         </div>
       </div>
+
+      {/* Bottom Left Scroll Trigger (inspired by reference) */}
+      <div className="relative z-10 w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14 pb-8 lg:pb-10 flex items-center justify-between">
+        <button
+          type="button"
+          onClick={() => scrollToSection('projects')}
+          className="group inline-flex items-center gap-4 text-[#A1A1AA] hover:text-[#F5F5F5] transition-colors cursor-pointer"
+        >
+          <span className="w-10 h-px bg-white/30 group-hover:w-14 group-hover:bg-[#D71920] transition-all duration-300" />
+          <span className="text-[0.76rem] font-medium tracking-[0.08em] lowercase">
+            view projects
+          </span>
+          <span className="w-8 h-8 rounded-full border border-white/25 group-hover:border-[#D71920] flex items-center justify-center transition-colors duration-300">
+            <ArrowDown size={13} className="group-hover:translate-y-0.5 transition-transform duration-300" />
+          </span>
+        </button>
+
+        <span className="hidden sm:inline-block font-mono text-[0.68rem] tracking-[0.16em] uppercase text-[#71717A]">
+          {personalInfo.location}
+        </span>
+      </div>
+
+      {/* Right Edge Vertical Navigation Rail (desktop, inspired by reference) */}
+      <aside
+        aria-label="Section progress"
+        className="hidden xl:flex fixed right-7 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-3.5"
+      >
+        {railSections.map((sec) => {
+          const isActive = activeSection === sec.id;
+          return (
+            <button
+              key={sec.id}
+              type="button"
+              onClick={() => scrollToSection(sec.id)}
+              title={sec.label}
+              aria-label={`Scroll to ${sec.label}`}
+              className="group p-1 cursor-pointer"
+            >
+              <span
+                className={`block w-[2px] rounded-full transition-all duration-300 ${
+                  isActive
+                    ? 'h-6 bg-[#D71920]'
+                    : 'h-3.5 bg-white/25 group-hover:bg-white/60 group-hover:h-4'
+                }`}
+              />
+            </button>
+          );
+        })}
+      </aside>
     </section>
   );
 };

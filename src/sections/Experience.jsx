@@ -1,71 +1,116 @@
-import React from 'react';
 import { motion } from 'framer-motion';
+import { Briefcase, GraduationCap } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
 const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 30 },
+  initial: { opacity: 0, y: 24 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] },
+  viewport: { once: true, amount: 0.15 },
+  transition: { duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] },
 });
 
-const icons = ['🚀', '⚙️', '🏗️', '🏆', '🎯'];
-
 const Experience = () => {
-  // Combine work and education to form a single journey timeline
-  const journey = [...portfolioData.experience, ...portfolioData.education].map(item => ({
-    ...item,
-    year: item.duration.split(' ')[0] || item.duration
-  }));
+  const { experience, education } = portfolioData;
 
   return (
-    <section id="journey" className="py-28 relative z-10 w-full">
-      <div className="max-w-[1160px] mx-auto px-8 w-full">
-        <motion.div {...fadeUp(0)} className="text-center">
-          <div className="section-label justify-center">Journey</div>
-          <h2 className="text-[clamp(1.8rem,3vw,2.5rem)] font-extrabold leading-[1.1] tracking-[-0.03em] mb-[0.6rem]">
-            The engineering<br />timeline
+    <section
+      id="journey"
+      className="relative z-10 w-full py-24 lg:py-32 border-t border-white/[0.06] bg-[#0C0C0C]"
+    >
+      <div className="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
+        <motion.div {...fadeUp(0)} className="mb-14">
+          <div className="section-eyebrow mb-4">
+            <span className="text-[#D71920]">05</span>
+            <span>Experience &amp; Education</span>
+          </div>
+          <h2 className="text-[clamp(1.85rem,3.4vw,2.8rem)] font-semibold tracking-[-0.03em] leading-[1.1] text-[#F5F5F5]">
+            The journey so far
+            <span className="text-[#D71920]">.</span>
           </h2>
         </motion.div>
 
-        <div className="relative max-w-[680px] mx-auto mt-12 before:content-[''] before:absolute before:left-[20px] md:before:left-1/2 md:before:-translate-x-1/2 before:top-0 before:bottom-0 before:w-[1px] before:bg-gradient-to-b before:from-transparent before:via-accent-primary before:to-transparent">
-          {journey.map((item, idx) => (
-            <motion.div
-              key={idx}
-              {...fadeUp(0.1 * idx)}
-              className="grid grid-cols-[40px_1fr] md:grid-cols-[1fr_40px_1fr] gap-4 mb-10 items-center group relative z-10"
-            >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          {/* Experience Column */}
+          <div className="lg:col-span-7">
+            <div className="flex items-center gap-2.5 font-mono text-[0.72rem] tracking-[0.18em] uppercase text-[#A1A1AA] pb-4 border-b border-white/[0.08] mb-8">
+              <Briefcase size={14} className="text-[#D71920]" />
+              <span>Experience</span>
+            </div>
 
-              {/* Left content for odd (desktop), hidden for even */}
-              <div className={`hidden md:block ${idx % 2 === 0 ? 'text-right' : 'md:hidden'}`}>
-                {idx % 2 === 0 && (
-                  <div className="bg-card-primary border border-[rgba(255,255,255,0.07)] rounded-[12px] p-[1.1rem]">
-                    <div className="text-[0.65rem] font-mono text-accent-secondary mb-[0.3rem]">{item.duration}</div>
-                    <div className="text-[0.9rem] font-bold mb-[0.3rem]">{item.role || item.degree}</div>
-                    <div className="text-[0.78rem] text-text-muted leading-[1.5]">{item.company || item.institution}</div>
+            <div className="relative pl-6 border-l border-white/[0.1] space-y-10">
+              {experience.map((item, idx) => (
+                <motion.div key={item.id} {...fadeUp(0.08 * idx)} className="relative">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#0C0C0C] border-2 border-[#D71920]"
+                  />
+
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                    <h3 className="text-[1.12rem] font-semibold text-[#F5F5F5] tracking-[-0.015em]">
+                      {item.role}
+                    </h3>
+                    <span className="font-mono text-[0.72rem] text-[#D71920] tracking-[0.06em]">
+                      {item.duration}
+                    </span>
                   </div>
-                )}
-              </div>
 
-              {/* Center Node */}
-              <div className="w-[36px] h-[36px] rounded-full flex items-center justify-center text-[0.9rem] bg-card-primary border-2 border-accent-primary relative z-10 col-start-1 md:col-start-2">
-                {icons[idx % icons.length]}
-                <div className="absolute w-[52px] h-[52px] rounded-full border border-[rgba(99,102,241,0.2)] animate-[ring-pulse_2s_ease-in-out_infinite]"></div>
-              </div>
+                  <p className="text-[0.86rem] text-[#A1A1AA] mb-4">
+                    {item.company} <span className="text-white/20 mx-1.5">·</span> {item.location}
+                    {item.type && (
+                      <>
+                        <span className="text-white/20 mx-1.5">·</span>
+                        <span className="font-mono text-[0.72rem] text-[#71717A]">{item.type}</span>
+                      </>
+                    )}
+                  </p>
 
-              {/* Right content for even (desktop) and ALL mobile */}
-              <div className={`col-start-2 md:col-start-3 ${idx % 2 === 0 ? 'md:hidden' : ''}`}>
-                {(idx % 2 !== 0 || true) && (
-                  <div className="bg-card-primary border border-[rgba(255,255,255,0.07)] rounded-[12px] p-[1.1rem]">
-                    <div className="text-[0.65rem] font-mono text-accent-secondary mb-[0.3rem]">{item.duration}</div>
-                    <div className="text-[0.9rem] font-bold mb-[0.3rem]">{item.role || item.degree}</div>
-                    <div className="text-[0.78rem] text-text-muted leading-[1.5]">{item.company || item.institution}</div>
+                  {item.points && item.points.length > 0 && (
+                    <ul className="space-y-2.5">
+                      {item.points.map((point, pIdx) => (
+                        <li
+                          key={pIdx}
+                          className="flex items-start gap-3 text-[0.86rem] text-[#A1A1AA] leading-[1.6]"
+                        >
+                          <span className="mt-2.5 w-2 h-[1px] bg-white/30 shrink-0" />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* Education Column */}
+          <div className="lg:col-span-5">
+            <div className="flex items-center gap-2.5 font-mono text-[0.72rem] tracking-[0.18em] uppercase text-[#A1A1AA] pb-4 border-b border-white/[0.08] mb-8">
+              <GraduationCap size={14} className="text-[#D71920]" />
+              <span>Education</span>
+            </div>
+
+            <div className="space-y-6">
+              {education.map((edu, idx) => (
+                <motion.div
+                  key={edu.id}
+                  {...fadeUp(0.1 * idx)}
+                  className="bg-[#090909] border border-white/[0.08] p-7"
+                >
+                  <span className="font-mono text-[0.72rem] text-[#D71920] tracking-[0.08em]">
+                    {edu.duration}
+                  </span>
+                  <h3 className="mt-2 text-[1.12rem] font-semibold text-[#F5F5F5] leading-snug">
+                    {edu.degree}
+                  </h3>
+                  <p className="mt-1.5 text-[0.9rem] text-[#A1A1AA]">{edu.institution}</p>
+                  <p className="text-[0.82rem] text-[#71717A]">{edu.location}</p>
+                  <div className="mt-5 pt-4 border-t border-white/[0.07] font-mono text-[0.78rem] text-[#F5F5F5]">
+                    {edu.score}
                   </div>
-                )}
-              </div>
-
-            </motion.div>
-          ))}
+                </motion.div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

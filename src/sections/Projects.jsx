@@ -1,100 +1,176 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, Eye, Maximize2 } from 'lucide-react';
+import { FaGithub } from 'react-icons/fa';
 import { portfolioData } from '../data/portfolioData';
+import ProjectPreviewModal from '../components/ProjectPreviewModal';
 
 const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 30 },
+  initial: { opacity: 0, y: 24 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] },
+  viewport: { once: true, amount: 0.15 },
+  transition: { duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] },
 });
 
 const Projects = () => {
-  const [filter, setFilter] = useState('all');
-  
+  const [selectedIndex, setSelectedIndex] = useState(null);
+  const { projects } = portfolioData;
+
   return (
-    <section id="projects" className="py-28 relative z-10 w-full">
-      <div className="max-w-[1160px] mx-auto px-8 w-full">
-        <motion.div {...fadeUp(0)}>
-          <div className="section-label">Featured Work</div>
-          <h2 className="text-[clamp(1.8rem,3vw,2.5rem)] font-extrabold leading-[1.1] tracking-[-0.03em] mb-[0.6rem]">
-            Projects that<br />ship to production
-          </h2>
-          <p className="text-[0.95rem] text-text-muted max-w-[480px] mb-10">
-            End-to-end applications built with real architecture decisions, auth systems, and deployment pipelines.
+    <section id="projects" className="relative z-10 w-full py-24 lg:py-32 border-t border-white/[0.06]">
+      <div className="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
+        <motion.div
+          {...fadeUp(0)}
+          className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14"
+        >
+          <div>
+            <div className="section-eyebrow mb-4">
+              <span className="text-[#D71920]">02</span>
+              <span>Selected Work</span>
+            </div>
+            <h2 className="text-[clamp(1.9rem,3.6vw,3rem)] font-semibold tracking-[-0.03em] leading-[1.1] text-[#F5F5F5]">
+              Featured Projects
+              <span className="text-[#D71920]">.</span>
+            </h2>
+          </div>
+
+          <p className="text-[0.92rem] text-[#A1A1AA] max-w-[400px] leading-relaxed">
+            Click any project to launch an interactive preview without leaving the portfolio — switch between live sites and full technical details seamlessly.
           </p>
         </motion.div>
 
+        {/* Project Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
+          {projects.map((project, index) => (
+            <motion.article
+              key={project.id}
+              {...fadeUp(0.08 * index)}
+              onClick={() => setSelectedIndex(index)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setSelectedIndex(index);
+                }
+              }}
+              tabIndex={0}
+              role="button"
+              aria-label={`Preview ${project.title}`}
+              className="group flex flex-col bg-[#111111] border border-white/[0.08] hover:border-[#D71920]/45 transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D71920] overflow-hidden"
+            >
+              {/* Preview Image Container */}
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#141414] border-b border-white/[0.06]">
+                <img
+                  src={project.image}
+                  alt={project.imageAlt}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top scale-[1.03] transition-transform duration-500 ease-out group-hover:scale-[1.07]"
+                />
+                {/* Subtle dark editorial vignette for cohesive integration */}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090909]/80 via-[#090909]/10 to-[#090909]/15 transition-opacity duration-300 group-hover:from-[#090909]/90" />
 
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence>
-            {portfolioData.projects.map((project, i) => (
-              <motion.div
-                key={project.id}
-                layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.3 }}
-                className="bg-card-primary border border-[rgba(255,255,255,0.07)] rounded-[16px] overflow-hidden cursor-pointer transition-all hover:border-[rgba(99,102,241,0.3)] hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(0,0,0,0.4)] relative group"
-              >
-                <div className="absolute inset-0 rounded-[16px] bg-[radial-gradient(circle_at_50%_50%,rgba(99,102,241,0.06),transparent_60%)] opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-0"></div>
-                
-                {/* Project Image */}
-                <div className="relative w-full h-[230px] overflow-hidden z-10 border-b border-[rgba(255,255,255,0.07)] bg-[#0a1628]">
-                  <img 
-                    src={project.image} 
-                    alt={project.imageAlt} 
-                    className={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${
-                      project.id === 'midnight-cravings' 
-                        ? 'object-contain object-center p-2' 
-                        : project.id === 'hirehub'
-                        ? 'object-contain object-center p-3'
-                        : project.id === 'studysmart-ai'
-                        ? 'object-contain object-center p-3'
-                        : 'object-cover object-top'
-                    }`}
-                  />
-                  {/* Subtle darkening overlay to integrate bright screenshots into dark theme */}
-                  <div className="absolute inset-0 bg-[#0a1628]/5 pointer-events-none mix-blend-multiply"></div>
+                {/* Top Index & Live Indicator */}
+                <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                  <span className="font-mono text-[0.68rem] tracking-[0.14em] text-[#F5F5F5] bg-[#090909]/75 backdrop-blur-sm border border-white/10 px-2 py-0.5">
+                    0{index + 1}
+                  </span>
+                  {project.liveLink ? (
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[0.64rem] uppercase tracking-[0.12em] text-[#F5F5F5] bg-[#090909]/80 backdrop-blur-sm border border-[#D71920]/40 px-2.5 py-0.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#D71920]" />
+                      Live
+                    </span>
+                  ) : (
+                    <span className="font-mono text-[0.64rem] uppercase tracking-[0.12em] text-[#A1A1AA] bg-[#090909]/80 backdrop-blur-sm border border-white/10 px-2.5 py-0.5">
+                      {project.deployment}
+                    </span>
+                  )}
                 </div>
 
-                <div className="p-5 relative z-10">
-                  <div className="flex items-start justify-between mb-2">
-                    <div>
-                      <div className="text-[1rem] font-bold tracking-[-0.02em]">{project.title}</div>
-                      <div className="inline-block text-[0.62rem] font-mono text-accent-secondary bg-[rgba(99,102,241,0.1)] px-2 py-0.5 rounded-full mt-1">
-                        {project.category || 'Full Stack'}
-                      </div>
-                    </div>
-                  </div>
-                  <p className="text-[0.8rem] text-text-muted mb-3 line-clamp-2 leading-[1.5]">
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 mb-4">
-                    {project.techStack.map((tech, idx) => (
-                      <span key={idx} className="text-[0.65rem] font-mono px-2 py-0.5 rounded-[4px] bg-[rgba(255,255,255,0.04)] border border-[rgba(255,255,255,0.07)] text-text-muted">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="flex gap-2">
-                    {project.liveLink && (
-                      <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="flex-1 text-center py-2 rounded-[7px] text-[0.75rem] font-semibold transition-all bg-accent-primary text-white hover:bg-accent-secondary">
-                        Live Demo
-                      </a>
-                    )}
-                    <a href={project.githubLink} target="_blank" rel="noopener noreferrer" className="flex-1 text-center py-2 rounded-[7px] text-[0.75rem] font-semibold transition-all border border-[rgba(255,255,255,0.07)] text-text-muted hover:border-accent-primary hover:text-accent-secondary">
+                {/* Hover Preview Prompt */}
+                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#090909]/90 border border-[#D71920]/70 text-[0.76rem] font-medium tracking-[0.04em] text-[#F5F5F5] backdrop-blur-sm">
+                    <Maximize2 size={13} className="text-[#D71920]" />
+                    {project.liveLink ? 'Preview Live Site' : 'Inspect Project'}
+                  </span>
+                </div>
+              </div>
+
+              {/* Card Content */}
+              <div className="flex flex-col flex-1 p-6">
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <span className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[#D71920]">
+                    {project.category}
+                  </span>
+                  <ArrowUpRight
+                    size={16}
+                    className="text-[#71717A] group-hover:text-[#D71920] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                  />
+                </div>
+
+                <h3 className="text-[1.12rem] font-semibold tracking-[-0.02em] text-[#F5F5F5] leading-snug">
+                  {project.title}
+                </h3>
+
+                <p className="mt-2.5 text-[0.86rem] text-[#A1A1AA] leading-[1.6] line-clamp-3">
+                  {project.description}
+                </p>
+
+                {/* Tech Stack (clean, restrained) */}
+                <div className="mt-5 mb-6 flex flex-wrap gap-1.5">
+                  {project.techStack.slice(0, 5).map((tech, idx) => (
+                    <span
+                      key={idx}
+                      className="font-mono text-[0.66rem] px-2 py-0.5 bg-[#090909] border border-white/[0.08] text-[#A1A1AA]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                  {project.techStack.length > 5 && (
+                    <span className="font-mono text-[0.66rem] px-2 py-0.5 text-[#71717A]">
+                      +{project.techStack.length - 5}
+                    </span>
+                  )}
+                </div>
+
+                {/* Action Row */}
+                <div className="mt-auto pt-5 flex items-center gap-4 border-t border-white/[0.07]">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedIndex(index);
+                    }}
+                    className="inline-flex items-center gap-1.5 text-[0.78rem] font-medium text-[#F5F5F5] hover:text-[#D71920] transition-colors cursor-pointer"
+                  >
+                    <Eye size={14} className="text-[#D71920]" />
+                    {project.liveLink ? 'Live Demo' : 'View Details'}
+                  </button>
+
+                  {project.githubLink && (
+                    <a
+                      href={project.githubLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-1.5 text-[0.78rem] font-medium text-[#A1A1AA] hover:text-[#F5F5F5] transition-colors ml-auto"
+                    >
+                      <FaGithub size={14} />
                       GitHub
                     </a>
-                  </div>
+                  )}
                 </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
+              </div>
+            </motion.article>
+          ))}
         </div>
       </div>
+
+      {/* Interactive Fullscreen / Prev-Next Preview Modal */}
+      <ProjectPreviewModal
+        projects={projects}
+        activeIndex={selectedIndex}
+        onClose={() => setSelectedIndex(null)}
+        onNavigate={(nextIdx) => setSelectedIndex(nextIdx)}
+      />
     </section>
   );
 };
